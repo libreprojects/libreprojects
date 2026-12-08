@@ -136,7 +136,7 @@ var lp = {
 		{"id":"jsbin","category":"development","name":"JS Bin","description":"editor","address":"https://jsbin.com/","licenses":["mit"],"source":"https://github.com/jsbin/jsbin"},
 		{"id":"translatewiki","category":"development","name":"Translatewiki","description":"translation","address":"https://translatewiki.net/", "introduction": "A localisation platform for translation communities, language communities, and free and open source projects."},
 
-		{"id":"lichess","category":"games","name":"Lichess","description":"chess","address":"https://lichess.org/","licenses":["mit"],"source":"https://github.com/lichess-org/lila"},
+		{"id":"lichess","category":"games","name":"Lichess","description":"chess","address":"https://lichess.org/","licenses":["gnu-agpl-v3"],"source":"https://github.com/lichess-org/lila"},
 		{"id":"thehouse","category":"games","name":"The House","description":"adventure","address":"https://the-house.arturkot.pl/","licenses":["mit","cc-by-v3"],"source":"https://github.com/arturkot/the-house-game"},
 		{"id":"adarkroom","category":"games","name":"A Dark Room","description":"text adventure","address":"http://adarkroom.doublespeakgames.com/","licenses":["gnu-gpl-v3"],"source":"https://github.com/Continuities/adarkroom"},
 		{"id":"slither","category":"games","name":"Slither","description":"snake","address":"https://brokenresolve.com/projects/slither/","licenses":["gnu-lgpl-v3"],"source":"https://github.com/xtrementl/slither/"},
