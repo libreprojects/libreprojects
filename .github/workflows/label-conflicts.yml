@@ -1,14 +1,17 @@
 name: Label conflicting pull requests
 
 # Adds the "conflict" label to open pull requests that no longer merge
-# cleanly after a change to gh-pages, and removes it once they are rebased.
+# cleanly after a change to gh-pages, and removes it from those that merge
+# again. It runs after every push to gh-pages, or by hand with
+# "gh workflow run label-conflicts.yml".
+#
+# It does not run on pull_request_target: GitHub blocks that event by
+# default on public repositories, and this repository has no reason to
+# allow it.
 on:
   push:
     branches: [gh-pages]
-  # Runs in the context of the target branch and never checks out the pull
-  # request's code, so the write token is safe to use with forks.
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: read
