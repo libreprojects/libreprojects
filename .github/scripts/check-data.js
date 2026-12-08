@@ -196,10 +196,14 @@ function main() {
 	const head = check(headDir);
 	const base = baseDir ? check(baseDir) : { issues: [], lp: null };
 
-	const old = new Set(base.issues);
-	const errors = head.issues.filter((i) => !old.has(i));
-	const warnings = head.issues.filter((i) => old.has(i));
-	const fixed = base.issues.filter((i) => !head.issues.includes(i));
+	// Compare without the details in brackets: the position of a JSON
+	// syntax error moves whenever lines are added above it.
+	const key = (issue) => issue.replace(/ \(.*\)$/, '');
+	const oldKeys = new Set(base.issues.map(key));
+	const newKeys = new Set(head.issues.map(key));
+	const errors = head.issues.filter((i) => !oldKeys.has(key(i)));
+	const warnings = head.issues.filter((i) => oldKeys.has(key(i)));
+	const fixed = base.issues.filter((i) => !newKeys.has(key(i)));
 
 	for (const e of errors) {
 		console.log(`::error::${e}`);
