@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Usage: check-links.sh <file with "id<TAB>field<TAB>url" lines>
-# Prints a Markdown table to $GITHUB_STEP_SUMMARY (or stdout) and exits 1 if
+# Appends a Markdown table to $REPORT_FILE, $GITHUB_STEP_SUMMARY or stdout, and exits 1 if
 # any link does not answer with a 2xx or 3xx status.
 set -u
 list=$1
 [ -s "$list" ] || exit 0
-out=${GITHUB_STEP_SUMMARY:-/dev/stdout}
+out=${REPORT_FILE:-${GITHUB_STEP_SUMMARY:-/dev/stdout}}
 failed=0
 {
 	echo
