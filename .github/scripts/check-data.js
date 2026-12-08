@@ -9,7 +9,8 @@
  * problems already present in the base are listed as warnings, so that an
  * old defect never blocks an unrelated pull request.
  *
- * Writes a Markdown report to $GITHUB_STEP_SUMMARY when it is set, and the
+ * Writes a Markdown report to $REPORT_FILE, or else to $GITHUB_STEP_SUMMARY,
+ * when one is set, and the
  * list of added or changed projects to $CHANGED_PROJECTS_FILE when it is set.
  */
 'use strict';
@@ -253,8 +254,9 @@ function main() {
 		out.push('', '</details>');
 	}
 	const report = out.join('\n') + '\n';
-	if (process.env.GITHUB_STEP_SUMMARY) {
-		fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+	const target = process.env.REPORT_FILE || process.env.GITHUB_STEP_SUMMARY;
+	if (target) {
+		fs.appendFileSync(target, report);
 	} else {
 		process.stdout.write('\n' + report);
 	}

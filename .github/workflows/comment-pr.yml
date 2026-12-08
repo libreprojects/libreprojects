@@ -1,0 +1,68 @@
+name: Comment check report
+
+# Posts the report of "Check pull request" as a comment on the pull request,
+# and updates the same comment on later runs.
+#
+# workflow_run runs the copy of this file on gh-pages with a write token, so
+# it must never run code from the pull request: the report is only read as
+# text, and the pull request number is checked against the run's commit.
+on:
+  workflow_run:
+    workflows: [Check pull request]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: check-report
+          path: report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Post or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          pr=$(tr -dc '0-9' < report/pr-number)
+          if [ -z "$pr" ]; then
+            echo "No pull request number in the report"; exit 0
+          fi
+          # The number comes from the pull request's own run: only trust it
+          # if that pull request is really at the commit that was checked.
+          if [ "$(gh api "repos/$REPO/pulls/$pr" --jq .head.sha)" != "$HEAD_SHA" ]; then
+            echo "Pull request #$pr is not at $HEAD_SHA (outdated run?)"; exit 0
+          fi
+          marker='<!-- libreprojects-check-report -->'
+          case "$CONCLUSION" in
+            success) status=':white_check_mark: The check passed.' ;;
+            *) status=":x: The check did not pass ($CONCLUSION)." ;;
+          esac
+          {
+            echo "$marker"
+            echo "$status Details: [run log]($RUN_URL). This comment is updated on every push."
+            echo
+            head -c 60000 report/report.md
+          } > body.md
+          id=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -F body=@body.md > /dev/null
+            echo "Updated comment $id on #$pr"
+          else
+            gh api --method POST "repos/$REPO/issues/$pr/comments" -F body=@body.md > /dev/null
+            echo "Commented on #$pr"
+          fi
