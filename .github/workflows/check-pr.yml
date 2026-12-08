@@ -1,0 +1,46 @@
+name: Check pull request
+
+on:
+  pull_request:
+    branches: [gh-pages]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          persist-credentials: false
+
+      - name: Check out the target branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in head/js/default.js head/.github/scripts/*.js; do
+            node --check "$f"
+          done
+
+      - name: Check data, locales and logos
+        env:
+          CHANGED_PROJECTS_FILE: ${{ runner.temp }}/changed-urls.tsv
+          LOGO_BASE_URL: https://raw.githubusercontent.com/${{ github.event.pull_request.head.repo.full_name }}/${{ github.event.pull_request.head.sha }}
+        run: node head/.github/scripts/check-data.js head base
+
+      - name: Check links of added or changed projects
+        # Many sites block automated requests: a failure here is a hint for
+        # the reviewer, not a reason to reject the pull request.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          URLS: ${{ runner.temp }}/changed-urls.tsv
+        run: bash head/.github/scripts/check-links.sh "$URLS"
