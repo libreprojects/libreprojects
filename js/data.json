@@ -45,7 +45,6 @@ var lp = {
 		{"id":"yahoo groups","name":"Yahoo! Groups","address":"https://groups.yahoo.com/"},
 	],
 	"projects":[
-		{"id":"joindiaspora-com","category":"social","name":"Diaspora","description":"social network","address":"http://joindiaspora.com/","licenses":["gnu-agpl-v3"],"tags":["social","network","decentralized"],"alternative":["facebook","google plus"],"introduction":"Diaspora is a free personal web server that implements a distributed social networking service. Installations of the software form nodes (termed 'pods') which make up the distributed Diaspora social network.","source":"https://github.com/diaspora/"},
 		{"id":"riseup","category":"social","name":"Riseup","description":"activist network","address":"https://riseup.net/","tags":["email","mailinglist","social","network"],"alternative":["gmail","hotmail","yahoo groups","facebook"]},
 		{"id":"onlinegroups","category":"social","name":"OnlineGroups","description":"mailing lists","address":"http://onlinegroups.net/","licenses":["zpl-v2"],"tags":["mailinglist","provider"],"alternative":["yahoo groups"],"introduction":"GroupServer is an open source web-based mailing list manager designed for large mailing list sites.","source":"https://source.iopen.net/groupserver"},
 		{"id":"jitsi","category":"social","name":"Jitsi Meet","description":"collaboration","address":"https://meet.jit.si/","licenses":["apache-v2"],"tags":["webrtc", "chat", "video conference"],"alternative":["google hangouts", "twiddla", "echoplexus"],"introduction":"Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application.","source":"https://github.com/jitsi/jitsi-meet"},
@@ -158,7 +157,7 @@ var lp = {
 		{"id":"friendica","category":"social","name":"Friendica","description":"social multi network","address":"https://friendi.ca/","licenses":["gnu-agpl-v3"],"tags":["social","network","decentralized","microblog"],"alternative":["facebook","google plus","twitter"],"introduction":"Friendica is is an open source, free social web server. Your 'friends' can be from Diaspora, GNU Social, Hubzilla, Mastodon, Twitter, weblogs and RSS feeds - and even email.","source":"https://github.com/friendica/"},
 		{"id":"orion","category":"development","name":"Orion","description":"IDE","address":"http://orionhub.org/","licenses":["epl-v1"],"tags":["ide","cloud"],"introduction": "Open Source Platform For Cloud Based Development"},
 	],
-	"defaultFavorites" : ["wikipedia", "joindiaspora-com", "nextcloud", "wordpress", "openstreetmap", "jamendo", "plos"]
+	"defaultFavorites" : ["wikipedia", "nextcloud", "wordpress", "openstreetmap", "jamendo", "plos"]
 };
 
 $(document).ready(function() {
