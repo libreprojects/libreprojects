@@ -137,6 +137,7 @@ var lp = {
 		{"id":"translatewiki","category":"development","name":"Translatewiki","description":"translation","address":"http://translatewiki.net/", "introduction": "A localisation platform for translation communities, language communities, and free and open source projects."},
 
 		{"id":"lichess","category":"games","name":"Lichess","description":"chess","address":"http://lichess.org/","licenses":["mit"],"source":"http://github.com/ornicar/lila"},
+		{"id":"lishogi","category":"games","name":"Lishogi","description":"shogi","address":"https://lishogi.org/","licenses":["gnu-agpl-v3"],"tags":["shogi","board game","multiplayer"],"introduction":"Free online shogi (Japanese chess) server: play against other people or the computer, solve puzzles and analyse your games. No ads, no paywall.","source":"https://github.com/WandererXII/lishogi"},
 		{"id":"thehouse","category":"games","name":"The House","description":"adventure","address":"http://the-house.arturkot.pl/","licenses":["mit","cc-by-v3"],"source":"https://github.com/arturkot/the-house-game"},
 		{"id":"adarkroom","category":"games","name":"A Dark Room","description":"text adventure","address":"http://adarkroom.doublespeakgames.com/","licenses":["gnu-gpl-v3"],"source":"https://github.com/Continuities/adarkroom"},
 		{"id":"slither","category":"games","name":"Slither","description":"snake","address":"http://brokenresolve.com/projects/slither/","licenses":["gnu-lgpl-v3"],"source":"https://github.com/xtrementl/slither/"},
