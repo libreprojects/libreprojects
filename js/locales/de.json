@@ -20,6 +20,9 @@
     "Ideally, you have a <a href='http://freedomboxfoundation.org'>FreedomBox</a> running at home and don't need to trust anyone. But many are not in the position to do that; either because of no permanent residence, not enough money to afford it or a weak internet connection not able to serve data across the country. That's why we hope the <a href='http://unhosted.org'>Unhosted</a> architecture will get adopted.":
     "Idealerweise hat jeder eine <a href='http://wiki.debian.org/FreedomBox'>FreedomBox</a> zu Hause und muss niemandem vertrauen. Aber viele können das nicht; entweder weil sie keinen permanenten Wohnort haben, oder nicht genug Geld, oder eine zu schwache Internetverbindung, um Daten von zu Hause abzurufen. Deshalb hoffen wir, dass die <a href='http://unhosted.org'>Unhosted</a>-Architektur weitere Verbreitung findet.",
 
+    "Similar directories: <a href='https://prism-break.org/'>PRISM Break</a> (free software to opt out of global surveillance), <a href='https://switching.software/'>switching.software</a> (ethical, easy-to-use alternatives), <a href='https://www.chatons.org/en'>CHATONS</a> (a collective of independent, ethical hosting providers), <a href='https://framalibre.org/'>Framalibre</a> (free software directory), <a href='https://fediverse.party/'>Fediverse.Party</a> (federated social networks), <a href='https://www.privacyguides.org/'>Privacy Guides</a> (privacy-respecting tools) and <a href='https://awesome-selfhosted.net/'>awesome-selfhosted</a> (software you can host yourself).":
+    "Ähnliche Verzeichnisse: <a href='https://prism-break.org/'>PRISM Break</a> (freie Software, um sich der globalen Überwachung zu entziehen), <a href='https://switching.software/'>switching.software</a> (ethische, einfach zu bedienende Alternativen), <a href='https://www.chatons.org/en'>CHATONS</a> (ein Kollektiv unabhängiger, ethischer Hosting-Anbieter), <a href='https://framalibre.org/'>Framalibre</a> (Verzeichnis freier Software), <a href='https://fediverse.party/'>Fediverse.Party</a> (föderierte soziale Netzwerke), <a href='https://www.privacyguides.org/'>Privacy Guides</a> (datenschutzfreundliche Werkzeuge) und <a href='https://awesome-selfhosted.net/'>awesome-selfhosted</a> (Software zum selbst Hosten).",
+
     "Participate":
     "Mach mit",
 
@@ -161,7 +164,7 @@
   "Eine Sammlung von frei verwendbaren Mediendateien, zu der jeder beitragen kann.",
 
   "A localisation platform for translation communities, language communities, and free and open source projects.":
-  "Eine Lokalisierungsplattform für Übersetzer- und Sprachgemeinschaften sowie Freie-Software- und Open-Source-Projekte."
+  "Eine Lokalisierungsplattform für Übersetzer- und Sprachgemeinschaften sowie Freie-Software- und Open-Source-Projekte.",
   
   "img.bi is a secure image hosting. Images are encrypted using AES-256 with random key in browser before upload.":
   "img.bi ist ein sicheres Bilderhosting. Die Bilder werden vor dem Hochladen vom Browser durch AES-256 mittels eines zuf&auml;lligen Schl&uuml;ssels verschl&uuml;sselt."
