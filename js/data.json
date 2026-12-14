@@ -107,7 +107,7 @@ var lp = {
 
 		{"id":"clockingit","category":"organization","name":"Clocking IT","description":"time tracking","address":"http://clockingit.com/"},
 		{"id":"limesurvey","category":"organization","name":"LimeSurvey","description":"surveys","address":"http://limeservice.com/","licenses":["gnu-gpl-v2"],"source":"https://github.com/LimeSurvey/LimeSurvey"},
-		{"id":"crowdmap","category":"organization","name":"Crowdmap","description":"mapping","address":"http://crowdmap.com/","licenses":["gnu-lgpl-v3"],"source":"https://github.com/ushahidi/Ushahidi_Web"},
+		{"id":"ushahidi","category":"organization","name":"Ushahidi","description":"crowdsourced mapping","address":"https://ushahidi.io/","licenses":["gnu-agpl-v3"],"tags":["map","crowdsourcing","survey","data"],"introduction":"Ushahidi helps communities turn information into action with an intuitive and accessible crowdsourcing and mapping tool: collect reports via web, SMS and email, then map, analyze and respond to them. The Basic hosted plan is free.","source":"https://github.com/ushahidi/platform"},
 		{"id":"taiga","category":"organization","name":"Taiga","description":"projects","address":"http://taiga.io/","licenses":["gnu-agpl-v3"],"introduction": "Taiga is a project management platform for agile developers & designers who want a simple, beautiful tool that makes work truly enjoyable.","source":"https://taiga.io/"},
 
 		{"id":"jamendo","category":"audio","name":"Jamendo","description":"music store","address":"http://jamendo.com/"},
