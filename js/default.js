@@ -371,16 +371,46 @@ lp = $.extend(lp, {
 		} );
 	},
 
+	/**
+	 * Host name of an address, without a leading "www.".
+	 */
+	getHostname: function(address) {
+		var a = document.createElement('a');
+		a.href = address;
+		return a.hostname.replace(/^www\./, '');
+	},
+
+	/**
+	 * Pick the ToS;DR service whose URLs cover the given host name
+	 * (the search API also returns loosely related services).
+	 */
+	findTosdrService: function(data, host) {
+		var found = null;
+		$.each((data && data.services) || [], function(idx, service) {
+			$.each(service.urls || [], function(idxu, url) {
+				if (host == url || host.slice(-(url.length + 1)) == '.' + url) {
+					found = service;
+					return false;
+				}
+			} );
+			if (found) {
+				return false;
+			}
+		} );
+		return found;
+	},
+
 	displayTosdr: function($details) {
 		if (!$details) {
 			$details = $('#project-details')
 		}
 		var tosdr = lp.actualProject.tosdr;
-		var text = tosdr.class == false ? 'No class yet' : tosdr.class;
+		var text = tosdr.class == false ? 'No rating' : tosdr.class;
 		var alternative = tosdr.class == false ? 'Not rated yet, help ToS:DR to provide one!' : 'Rated ' + tosdr.class + ' - rate being from A to E';
+		var link = tosdr.id ? 'https://tosdr.org/en/service/' + tosdr.id : 'https://tosdr.org/';
 
 		var $tosdr = $details.find('.tosdr ul').html('');
-		$('<li />').html('<a href="https://tosdr.org/#' + lp.actualProject.id + '">' + text + '</a>')
+		$('<li />').html('<a href="' + link + '">' + text + '</a>')
 		           .addClass('tosdr')
 		           .appendTo($tosdr)
 		           .find('a')
@@ -398,11 +428,16 @@ lp = $.extend(lp, {
 				dialog.overlay.fadeIn('fast', function() {
 					// Retrieving TOS:DR information if not done already
 					if (! lp.actualProject.tosdr) {
-						lp.actualProject.tosdr = { class: false };
-						$.getJSON('https://tosdr.org/api/1/service/' + lp.actualProject.id + '.json')
+						lp.actualProject.tosdr = { class: false, id: null };
+						var host = lp.getHostname(lp.actualProject.address);
+						$.getJSON('https://api.tosdr.org/search/v5/?query=' + encodeURIComponent(host))
 							.done(function(data) {
-								if (data) {
-									lp.actualProject.tosdr = data;
+								var service = lp.findTosdrService(data, host);
+								if (service) {
+									lp.actualProject.tosdr = {
+										class: /^[A-E]$/.test(service.rating) ? service.rating : false,
+										id: service.id
+									};
 								}
 								lp.displayTosdr($details);
 							} )
