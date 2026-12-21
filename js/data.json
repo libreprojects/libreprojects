@@ -98,6 +98,7 @@ var lp = {
 		{"id":"wikispecies","category":"science","name":"Wikispecies","description":"directory","address":"https://species.wikimedia.org/wiki/Main_Page", "introduction": "The free species directory that anyone can edit.","licenses":["gnu-gpl-v2"],"source":"https://github.com/wikimedia/mediawiki"},
 		{"id":"plos","category":"science","name":"Public Library of Science","description":"academic journal","address":"https://plos.org/"},
 		{"id":"sage","category":"science","name":"Sage","description":"mathematics","address":"https://www.sagemath.org/","licenses":["gnu-gpl-v2"],"source":"https://github.com/sagemath/sage"},
+		{"id":"labdataplotter","category":"science","name":"Lab Data Plotter","description":"lab data fits","address":"https://lab.tefitzco.com/","introduction":"Free, private data plotter for physics and electronics labs: enter measurements, get least-squares fits with uncertainties, a plot and a printable guide for drawing the graph on millimetre paper. Runs in the browser, no account.","licenses":["mit"],"tags":["physics","lab","plot","regression","education"],"source":"https://github.com/tudorel-gps/lab-data-plotter"},
 
 		{"id":"clockingit","category":"organization","name":"Clocking IT","description":"time tracking","address":"http://clockingit.com/"},
 		{"id":"limesurvey","category":"organization","name":"LimeSurvey","description":"surveys","address":"https://www.limesurvey.org/","licenses":["gnu-gpl-v2"],"source":"https://github.com/LimeSurvey/LimeSurvey"},
